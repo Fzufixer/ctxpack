@@ -61,6 +61,8 @@ class PackOptions:
     # before the token budget is applied (see --task). Per-run only: the
     # CLI deliberately does not read it from ctxpack.toml.
     task: str | None = None
+    # Literal CLI destination, never an ignore pattern.
+    output_path: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -377,6 +379,7 @@ def pack_directory(root: str | Path, options: PackOptions | None = None) -> Pack
         skip_lockfiles=opts.skip_lockfiles,
         extra_excludes=opts.exclude,
     )
+    output_path = opts.output_path.resolve() if opts.output_path is not None else None
     result = PackResult(root=root_path)
     # Phase 1: collect every eligible candidate. All existing filters
     # (gitignore, secrets, include/exclude, size, binary, only_files)
@@ -403,6 +406,8 @@ def pack_directory(root: str | Path, options: PackOptions | None = None) -> Pack
 
         for fname in sorted(filenames):
             rel_path = rel_dir / fname
+            if output_path is not None and root_path / rel_path == output_path:
+                continue
             rel_posix = rel_path.as_posix()
             if only_posix is not None and rel_posix not in only_posix:
                 continue
