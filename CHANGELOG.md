@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- Repeated runs with `-o` inside the source directory no longer pack the previous output.
+
 ## [0.7.0] - 2026-12-27
 
 ### Added

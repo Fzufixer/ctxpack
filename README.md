@@ -33,6 +33,9 @@ ctxpack: top 3 files by tokens:
   ~  1610 tokens  src/ctxpack/cli.py
 ```
 
+When you write the pack inside the source directory, ctxpack skips the
+output file so repeated runs don't include the previous pack.
+
 The packed Markdown starts with a summary and directory tree, then each
 file in a fenced code block with its language detected:
 

@@ -235,6 +235,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         line_numbers=pick(args.line_numbers, "line_numbers", False),
         only_files=only_files,
         task=args.task,
+        output_path=None if args.output == "-" else Path(args.output),
     )
 
     if args.include_secrets:

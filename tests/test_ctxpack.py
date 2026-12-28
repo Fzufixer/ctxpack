@@ -192,6 +192,24 @@ class CtxpackTests(unittest.TestCase):
             self.assertIn("hello.py", content)
             self.assertIn("x = 42", content)
 
+    def test_cli_does_not_repack_its_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "bundle[1].md"
+            (root / "docs").mkdir()
+            (root / "docs" / out.name).write_text("nested notes", encoding="utf-8")
+            (root / "bundle1.md").write_text("other notes", encoding="utf-8")
+
+            code, stderr = self._run_cli(root, out)
+            self.assertEqual(code, 0, stderr)
+            first = out.read_text(encoding="utf-8")
+            self.assertIn("nested notes", first)
+            self.assertIn("other notes", first)
+
+            code, stderr = self._run_cli(root, out)
+            self.assertEqual(code, 0, stderr)
+            self.assertEqual(out.read_text(encoding="utf-8"), first)
+
     def test_cli_nonexistent_directory_returns_2(self) -> None:
         with patch("sys.stderr"):
             code = main(["/definitely/does/not/exist/ctxpack-test"])
