@@ -442,6 +442,19 @@ built-in default**, and boolean flags can force a config `true` back off
 (`--no-skip-lockfiles`, `--no-line-numbers`, `--no-gitignore`). Pass
 `--no-config` to ignore the file entirely.
 
+In a scratch directory where `ctxpack-config-demo` does not already exist, run
+these commands to print JSON from `ctxpack.toml`, XML from `--format xml`, and
+Markdown from the built-in default when using `--no-config`.
+
+```bash
+mkdir ctxpack-config-demo &&
+  printf 'format = "json"\n' > ctxpack-config-demo/ctxpack.toml &&
+  printf 'Sample note.\n' > ctxpack-config-demo/note.txt &&
+  ctxpack ctxpack-config-demo &&
+  ctxpack ctxpack-config-demo --format xml &&
+  ctxpack ctxpack-config-demo --no-config
+```
+
 Unknown keys warn on stderr instead of failing; a value of the wrong type
 is an error naming the key. Three keys are deliberately unsupported:
 `include-secrets`, `changed`, and `task` cannot be set in the config
